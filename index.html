@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story | Faizal & Natasya ❤️</title>
+    
+    <!-- Google Fonts: Playfair Display (Serif headings) & Plus Jakarta Sans (Modern body text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Controls Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==================== 1. LOADING SCREEN ==================== -->
+    <div class="loading-screen" id="loading-screen">
+        <div class="loading-content">
+            <!-- Smooth Blooming Flower SVG -->
+            <div class="flower-loader">
+                <svg viewBox="0 0 100 100" class="blooming-flower-svg">
+                    <circle cx="50" cy="50" r="10" fill="#58181A" />
+                    <!-- Petals -->
+                    <path d="M50 35 C40 35, 40 10, 50 10 C60 10, 60 35, 50 35 Z" fill="#DCAEAF" class="petal petal-1" />
+                    <path d="M50 65 C40 65, 40 90, 50 90 C60 90, 60 65, 50 65 Z" fill="#DCAEAF" class="petal petal-2" />
+                    <path d="M35 50 C35 40, 10 40, 10 50 C10 60, 35 60, 35 50 Z" fill="#DCAEAF" class="petal petal-3" />
+                    <path d="M65 50 C65 40, 90 40, 90 50 C90 60, 65 60, 65 50 Z" fill="#DCAEAF" class="petal petal-4" />
+                    <path d="M39 39 C31 31, 21 48, 39 39 Z" fill="#B76E79" class="petal petal-5" />
+                    <path d="M61 61 C69 69, 79 52, 61 61 Z" fill="#B76E79" class="petal petal-6" />
+                    <path d="M61 39 C69 31, 79 48, 61 39 Z" fill="#B76E79" class="petal petal-7" />
+                    <path d="M39 61 C31 69, 21 52, 39 61 Z" fill="#B76E79" class="petal petal-8" />
+                </svg>
+            </div>
+            <p class="loading-text">Sebentar ya, aku sedang menyiapkan cerita kita...</p>
+            <div class="heart-progress-container">
+                <div class="heart-progress-bar" id="heart-progress-bar">
+                    <i class="fas fa-heart progress-heart"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== BACKGROUND PARTICLES ==================== -->
+    <canvas id="flower-canvas"></canvas>
+    <canvas id="sparkle-canvas"></canvas>
+
+    <!-- ==================== 2. LOGIN PAGE ==================== -->
+    <div class="login-page" id="login-page">
+        <div class="login-backdrop"></div>
+        <div class="login-card">
+            <div class="login-icon-wrapper">
+                <i class="fas fa-heart-broken login-heart" id="login-heart-icon"></i>
+            </div>
+            <h2>Cerita Cinta Kita 🔐</h2>
+            <p class="login-subtitle">Silakan jawab ingatan ini untuk masuk</p>
+            
+            <form id="login-form" onsubmit="return false;">
+                <div class="input-group">
+                    <label for="q1">Siapa nama lengkap sayangg?</label>
+                    <input type="text" id="q1" placeholder="Masukkan nama..." required autocomplete="off">
+                </div>
+                
+                <div class="input-group">
+                    <label for="q2">Siapa nama pasangan sayangg?</label>
+                    <input type="text" id="q2" placeholder="Masukkan nama pasangan..." required autocomplete="off">
+                </div>
+                
+                <div id="error-message" class="error-msg hidden">
+                    Jawabannya belum pas, coba ingat lagi ya sayang ❤️
+                </div>
+                
+                <button type="submit" class="submit-btn" id="login-submit-btn">
+                    <span>Buka Cerita Kita</span> <i class="fas fa-heart"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN SITE CONTAINER (SPA) ==================== -->
+    <div class="main-site hidden" id="main-site">
+        
+        <!-- ==================== 3. HERO SECTION ==================== -->
+        <header class="hero-section" id="home">
+            <div class="hero-glow"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">Welcome My Love ❤️</h1>
+                <p class="hero-desc">Ini bukan sekadar website, ini cerita kecil tentang kita.</p>
+                <div class="hero-divider"></div>
+                <p class="hero-subtext">
+                    Dari banyak hal yang pernah terjadi,<br>
+                    sayangg tetap jadi bagian yang paling aku syukuri.
+                </p>
+                <div class="scroll-down-arrow">
+                    <span>Geser ke bawah</span>
+                    <i class="fas fa-chevron-down animate-bounce"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== 4. PHOTO GALLERY ==================== -->
+        <section class="gallery-section" id="gallery">
+            <div class="container">
+                <h2 class="section-title">Galeri Kenangan Indah 📸</h2>
+                <p class="section-subtitle">Setiap potret menyimpan tawa dan kebersamaan sayangg & aku</p>
+                
+                <div class="gallery-grid">
+                    <!-- Polaroid 1 -->
+                    <div class="polaroid-card" data-index="1">
+                        <div class="polaroid-img-box">
+                            <img src="assets/images/photo1.jpg" alt="Moment 01" class="gallery-img">
+                        </div>
+                        <div class="polaroid-caption">
+                            <span class="polaroid-tag">Moment 01</span>
+                            <p class="polaroid-text">Hari sederhana yang aku ingat baik-baik</p>
+                        </div>
+                    </div>
+
+                    <!-- Polaroid 2 -->
+                    <div class="polaroid-card" data-index="2">
+                        <div class="polaroid-img-box">
+                            <img src="assets/images/photo2.jpg" alt="Moment 02" class="gallery-img">
+                        </div>
+                        <div class="polaroid-caption">
+                            <span class="polaroid-tag">Moment 02</span>
+                            <p class="polaroid-text">Senyum yang selalu bikin aku tenang</p>
+                        </div>
+                    </div>
+
+                    <!-- Polaroid 3 -->
+                    <div class="polaroid-card" data-index="3">
+                        <div class="polaroid-img-box">
+                            <img src="assets/images/photo3.jpg" alt="Moment 03" class="gallery-img">
+                        </div>
+                        <div class="polaroid-caption">
+                            <span class="polaroid-tag">Moment 03</span>
+                            <p class="polaroid-text">Kita, dengan cara paling apa adanya</p>
+                        </div>
+                    </div>
+
+                    <!-- Polaroid 4 -->
+                    <div class="polaroid-card" data-index="4">
+                        <div class="polaroid-img-box">
+                            <img src="assets/images/photo4.jpg" alt="Moment 04" class="gallery-img">
+                        </div>
+                        <div class="polaroid-caption">
+                            <span class="polaroid-tag">Moment 04</span>
+                            <p class="polaroid-text">Lucu, random, tapi berharga</p>
+                        </div>
+                    </div>
+
+                    <!-- Polaroid 5 -->
+                    <div class="polaroid-card" data-index="5">
+                        <div class="polaroid-img-box">
+                            <img src="assets/images/photo5.jpg" alt="Moment 05" class="gallery-img">
+                        </div>
+                        <div class="polaroid-caption">
+                            <span class="polaroid-tag">Moment 05</span>
+                            <p class="polaroid-text">Salah satu kenangan favoritku</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4.5 VIDEO GALLERY ==================== -->
+        <section class="video-section" id="videos">
+            <div class="container">
+                <h2 class="section-title">Galeri Kenangan Video 📹</h2>
+                <p class="section-subtitle">Setiap rekaman adalah cuplikan bahagia bersama sayangg</p>
+                
+                <div class="video-grid">
+                    <!-- Video 1 -->
+                    <div class="video-card">
+                        <div class="video-wrapper">
+                            <video autoplay muted playsinline loop controls class="cinematic-video" preload="metadata">
+                                <source src="assets/video1.mp4" type="video/mp4">
+                                Browser sayangg tidak mendukung video.
+                            </video>
+                        </div>
+                        <div class="video-caption">
+                            <span class="video-tag">Kenangan 01</span>
+                        </div>
+                    </div>
+                    <!-- Video 2 -->
+                    <div class="video-card">
+                        <div class="video-wrapper">
+                            <video autoplay muted playsinline loop controls class="cinematic-video" preload="metadata">
+                                <source src="assets/video_2.mp4" type="video/mp4">
+                                Browser sayangg tidak mendukung video.
+                            </video>
+                        </div>
+                        <div class="video-caption">
+                            <span class="video-tag">Kenangan 02</span>
+                        </div>
+                    </div>
+                    <!-- Video 3 -->
+                    <div class="video-card">
+                        <div class="video-wrapper">
+                            <video autoplay muted playsinline loop controls class="cinematic-video" preload="metadata">
+                                <source src="assets/video_3.mp4" type="video/mp4">
+                                Browser sayangg tidak mendukung video.
+                            </video>
+                        </div>
+                        <div class="video-caption">
+                            <span class="video-tag">Kenangan 03</span>
+                        </div>
+                    </div>
+                    <!-- Video 4 -->
+                    <div class="video-card">
+                        <div class="video-wrapper">
+                            <video autoplay muted playsinline loop controls class="cinematic-video" preload="metadata">
+                                <source src="assets/video_4.mp4" type="video/mp4">
+                                Browser sayangg tidak mendukung video.  
+                            </video>
+                        </div>
+                        <div class="video-caption">
+                            <span class="video-tag">Kenangan 04</span>
+                        </div>
+                    </div>
+                    <!-- Video 5 -->
+                    <div class="video-card">
+                        <div class="video-wrapper">
+                            <video autoplay muted playsinline loop controls class="cinematic-video" preload="metadata">
+                                <source src="assets/video5.mp4" type="video/mp4">
+                                Browser sayangg tidak mendukung video.
+                            </video>
+                        </div>
+                        <div class="video-caption">
+                            <span class="video-tag">Kenangan 05</span>
+                        </div>
+                    </div>
+                    <!-- Video 6 -->
+                    <div class="video-card">
+                        <div class="video-wrapper">
+                            <video autoplay muted playsinline loop controls class="cinematic-video" preload="metadata">
+                                <source src="assets/video6.mp4" type="video/mp4">
+                                Browser sayangg tidak mendukung video.
+                            </video>
+                        </div>
+                        <div class="video-caption">
+                            <span class="video-tag">Kenangan 06</span>
+                        </div>
+                    </div>
+                    <!-- Video 7 -->
+                    <div class="video-card">
+                        <div class="video-wrapper">
+                            <video autoplay muted playsinline loop controls class="cinematic-video" preload="metadata">
+                                <source src="assets/video7.mp4" type="video/mp4">
+                                Browser sayangg tidak mendukung video.
+                            </video>
+                        </div>
+                        <div class="video-caption">
+                            <span class="video-tag">Kenangan 07</span>
+                        </div>
+                    </div>
+                    <!-- Video 8 -->
+                    <div class="video-card">
+                        <div class="video-wrapper">
+                            <video autoplay muted playsinline loop controls class="cinematic-video" preload="metadata">
+                                <source src="assets/video8.mp4" type="video/mp4">
+                                Browser sayangg tidak mendukung video.
+                            </video>
+                        </div>
+                        <div class="video-caption">
+                            <span class="video-tag">Kenangan 08</span>
+                        </div>
+                    </div>
+                    <!-- Video 9 -->
+                    <div class="video-card">
+                        <div class="video-wrapper">
+                            <video autoplay muted playsinline loop controls class="cinematic-video" preload="metadata">
+                                <source src="assets/video9.mp4" type="video/mp4">
+                                Browser sayangg tidak mendukung video.
+                            </video>
+                        </div>
+                        <div class="video-caption">
+                            <span class="video-tag">Kenangan 09</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4.7 MEMORY TIMELINE ==================== -->
+        <section class="timeline-section" id="timeline">
+            <div class="container">
+                <h2 class="section-title">Perjalanan Cerita Kita ⏳</h2>
+                <p class="section-subtitle">Setiap langkah kecil yang kita lalui bersama hingga hari ini</p>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content-box">
+                            <span class="timeline-date">Awal Pertemuan</span>
+                            <h3>Pertama Kali Kenal</h3>
+                            <p>Saat semesta mempertemukan kita, memulai obrolan yang awalnya biasa namun menjadi awal segalanya.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content-box">
+                            <span class="timeline-date">Detik Berharga</span>
+                            <h3>Mulai Lebih Dekat</h3>
+                            <p>Hari-hari di mana kita mulai berbagi cerita, tawa, dan menyadari kehadiran satu sama lain begitu penting.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content-box">
+                            <span class="timeline-date">Momen Bersama</span>
+                            <h3>Merajut Kasih</h3>
+                            <p>Ketika kita memutuskan untuk melangkah bersama, saling menjaga dan menyayangi dengan sepenuh hati.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content-box">
+                            <span class="timeline-date">Sekarang & Selamanya</span>
+                            <h3>Hingga Hari Ini</h3>
+                            <p>Melalui setiap tawa dan tantangan, cinta kita tumbuh makin dewasa. Terima kasih sudah bersamaku, sayangg.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. ROMANTIC CARDS ==================== -->
+        <section class="messages-section" id="messages">
+            <div class="container">
+                <h2 class="section-title">Surat Kecil Untuk Sayangg 💌</h2>
+                <p class="section-subtitle">Beberapa hal dari lubuk hati terbersit untuk sayangg</p>
+                
+                <div class="cards-grid">
+                    <!-- Card 1 -->
+                    <div class="memory-card">
+                        <div class="card-icon"><i class="fas fa-heart"></i></div>
+                        <h3>Alasan Aku Sayang Sayangg</h3>
+                        <p>Karena sayangg bukan cuma hadir, tapi juga membuat banyak hal terasa lebih ringan.</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="memory-card">
+                        <div class="card-icon"><i class="fas fa-bookmark"></i></div>
+                        <h3>Hal Kecil yang Aku Ingat</h3>
+                        <p>Cara sayangg tersenyum, cara sayangg bercanda, dan hal-hal kecil yang tanpa sadar selalu aku tunggu.</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="memory-card">
+                        <div class="card-icon"><i class="fas fa-pen-nib"></i></div>
+                        <h3>Janji Kecilku</h3>
+                        <p>Aku mungkin tidak selalu sempurna, tapi aku ingin terus belajar menjaga sayangg dengan cara yang lebih baik.</p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="memory-card">
+                        <div class="card-icon"><i class="fas fa-coffee"></i></div>
+                        <h3>Kalau Sayangg Lelah</h3>
+                        <p>Jangan merasa sendiri. Ada aku yang tetap ingin mendengar ceritamu, bahkan di hari paling berat sekalipun.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5.5 CHOOSE YOUR MOOD ==================== -->
+        <section class="mood-section" id="mood">
+            <div class="container text-center">
+                <h2 class="section-title">Bagaimana Perasaan Sayangg Hari Ini? 🧸</h2>
+                <p class="section-subtitle">Pilih mood sayangg saat ini, dan biarkan aku memberikan pesan hangat</p>
+                <div class="mood-buttons-grid">
+                    <button class="mood-btn" data-mood="kangen">
+                        <span class="mood-emoji">🥺</span>
+                        <span class="mood-label">Kangen</span>
+                    </button>
+                    <button class="mood-btn" data-mood="capek">
+                        <span class="mood-emoji">🥱</span>
+                        <span class="mood-label">Capek</span>
+                    </button>
+                    <button class="mood-btn" data-mood="bahagia">
+                        <span class="mood-emoji">🥰</span>
+                        <span class="mood-label">Bahagia</span>
+                    </button>
+                    <button class="mood-btn" data-mood="cemburu">
+                        <span class="mood-emoji">😤</span>
+                        <span class="mood-label">Cemburu</span>
+                    </button>
+                    <button class="mood-btn" data-mood="peluk">
+                        <span class="mood-emoji">🤗</span>
+                        <span class="mood-label">Butuh Peluk</span>
+                    </button>
+                </div>
+                <div id="mood-response-box" class="mood-response-card hidden">
+                    <p id="mood-response-text"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. INTERACTIVE ACTIONS ==================== -->
+        <section class="interactive-section" id="interactive">
+            <div class="container text-center">
+                <h2 class="section-title">Sentuhan Kasih Sayang 💖</h2>
+                <p class="section-subtitle">Mari luangkan momen kecil ini bersamaku</p>
+                
+                <div class="interactive-buttons">
+                    <div class="interactive-box">
+                        <button id="sayang-aku-btn" class="love-button love-btn-rose">
+                            <i class="fas fa-heart"></i> Klik kalau sayangg sayang aku ❤️
+                        </button>
+                        <p id="sayang-response" class="sayang-response hidden">
+                            Aku juga sayang sayangg, lebih dari yang bisa aku tulis di sini ❤️
+                        </p>
+                    </div>
+                    
+                    <div class="interactive-box">
+                        <button id="kejutan-btn" class="love-button love-btn-brown">
+                            <i class="fas fa-gift"></i> Buka kejutan kecil 🎁
+                        </button>
+                    </div>
+                </div>
+
+                <div class="interactive-divider"></div>
+                
+                <!-- Love Meter Sub-Section -->
+                <div class="love-meter-box">
+                    <h3>Kirimkan Energi Cinta Kamu ❤️</h3>
+                    <p class="love-meter-instruction">Tahan tombol di bawah ini selama 3 detik untuk mengirimkan cinta</p>
+                    <div class="heart-progress-outer">
+                        <div class="heart-progress-inner" id="love-meter-progress">
+                            <span id="love-meter-percent">0%</span>
+                        </div>
+                    </div>
+                    <button id="love-meter-btn" class="love-button love-btn-fill">
+                        <i class="fas fa-heartbeat"></i> Tahan Di Sini ❤️
+                    </button>
+                    <p id="love-meter-status" class="love-meter-status hidden"></p>
+                </div>
+
+                <div class="interactive-divider"></div>
+
+                <!-- Scratch Card Sub-Section -->
+                <div class="scratch-card-box">
+                    <h3>Gores Pesan Rahasia 🤫</h3>
+                    <p class="scratch-instruction">Usap atau geser jarimu pada area di bawah ini untuk membuka rahasia...</p>
+                    <div class="scratch-container">
+                        <div class="scratch-secret-msg">
+                            Aku sangat bersyukur memilikimu, sayangg. Di setiap detak jantungku, selalu ada doa baik untuk kebersamaan kita. ❤️
+                        </div>
+                        <canvas id="scratch-canvas" width="300" height="150"></canvas>
+                    </div>
+                </div>
+
+                <div class="interactive-divider"></div>
+
+                <!-- Secret Letter Envelope Sub-Section -->
+                <div class="envelope-box">
+                    <h3>Surat Rahasia Untuk Sayangg ✉️</h3>
+                    <p class="envelope-instruction">Klik amplop di bawah ini untuk membukanya</p>
+                    <div class="envelope-container" id="envelope-container">
+                        <div class="envelope">
+                            <div class="envelope-flap" id="envelope-flap"></div>
+                            <div class="envelope-paper" id="envelope-paper">
+                                <div class="paper-content">
+                                    <h4>Dear Natasya Nazwa Bilqis,</h4>
+                                    <p>Makasih ya sayangg udah hadir dan bertahan di hidupku. Aku sayang kamu tulus dari lubuk hatiku yang terdalam. Semoga kita terus melangkah bersama selamanya. ❤️</p>
+                                    <span class="paper-sig">— Faizal</span>
+                                </div>
+                            </div>
+                            <div class="envelope-front"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backup Spotify Link Option -->
+                <div class="spotify-backup-box">
+                    <p class="backup-text">Dengarkan juga playlist romantis kita langsung di Spotify:</p>
+                    <a href="https://open.spotify.com/playlist/37i9dQZF1DXa1rZ98tJ79y" target="_blank" class="spotify-link-btn">
+                        <i class="fab fa-spotify"></i> Dengarkan di Spotify
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6.5 MINI GAME SECTION ==================== -->
+        <section class="game-section" id="game">
+            <div class="container">
+                <h2 class="section-title text-center">Tebak Kenangan Kita 🎮</h2>
+                <p class="section-subtitle text-center">Mari uji seberapa dalam ingatan sayangg tentang cerita kita</p>
+                <div class="game-card-wrapper">
+                    <!-- Game Intro / Start Page -->
+                    <div class="game-card-step active" id="game-step-start">
+                        <h3>Ingat Momen-Momen Indah Kita?</h3>
+                        <p>Ada 5 pertanyaan ringan tentang perjalanan cinta kita. Siap untuk menjawabnya, sayangg?</p>
+                        <button class="love-button love-btn-rose" id="start-game-btn">
+                            Mulai Tebak-Tebakan 💝
+                        </button>
+                    </div>
+                    
+                    <!-- Steps for Questions -->
+                    <div class="game-card-step" id="game-step-q1" style="display:none;">
+                        <span class="game-progress">Pertanyaan 1 dari 5</span>
+                        <h3>Siapa yang paling sering kangen duluan?</h3>
+                        <div class="game-options-grid">
+                            <button class="game-opt-card" data-answer="a">
+                                <div class="opt-label">A</div>
+                                <p>Muhammad Faizal Setiawan (Faizal)</p>
+                            </button>
+                            <button class="game-opt-card" data-answer="b">
+                                <div class="opt-label">B</div>
+                                <p>Natasya Nazwa Bilqis (Natasya)</p>
+                            </button>
+                            <button class="game-opt-card" data-answer="c">
+                                <div class="opt-label">C</div>
+                                <p>Sama-sama kangen tiap detik!</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="game-card-step" id="game-step-q2" style="display:none;">
+                        <span class="game-progress">Pertanyaan 2 dari 5</span>
+                        <h3>Momen mana yang paling manis dan tak terlupakan?</h3>
+                        <div class="game-options-grid">
+                            <button class="game-opt-card" data-answer="a">
+                                <div class="opt-label">A</div>
+                                <p>Saat pertama kali tatap muka langsung</p>
+                            </button>
+                            <button class="game-opt-card" data-answer="b">
+                                <div class="opt-label">B</div>
+                                <p>Saat jalan-jalan sore bareng dan kehujanan</p>
+                            </button>
+                            <button class="game-opt-card" data-answer="c">
+                                <div class="opt-label">C</div>
+                                <p>Semua waktu yang dihabiskan berdua</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="game-card-step" id="game-step-q3" style="display:none;">
+                        <span class="game-progress">Pertanyaan 3 dari 5</span>
+                        <h3>Kalau kita jalan-jalan, tempat mana yang paling ingin dikunjungi?</h3>
+                        <div class="game-options-grid">
+                            <button class="game-opt-card" data-answer="a">
+                                <div class="opt-label">A</div>
+                                <p>Pantai tenang sambil menikmati sunset</p>
+                            </button>
+                            <button class="game-opt-card" data-answer="b">
+                                <div class="opt-label">B</div>
+                                <p>Bukit tinggi penuh bintang di malam hari</p>
+                            </button>
+                            <button class="game-opt-card" data-answer="c">
+                                <div class="opt-label">C</div>
+                                <p>Ke mana saja asal genggaman tangan erat</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="game-card-step" id="game-step-q4" style="display:none;">
+                        <span class="game-progress">Pertanyaan 4 dari 5</span>
+                        <h3>Apa makanan/minuman favorit yang sering kita beli bareng?</h3>
+                        <div class="game-options-grid">
+                            <button class="game-opt-card" data-answer="a">
+                                <div class="opt-label">A</div>
+                                <p>Camilan manis martabak atau cokelat</p>
+                            </button>
+                            <button class="game-opt-card" data-answer="b">
+                                <div class="opt-label">B</div>
+                                <p>Kopi susu dingin atau es krim favorit</p>
+                            </button>
+                            <button class="game-opt-card" data-answer="c">
+                                <div class="opt-label">C</div>
+                                <p>Makanan apa saja yang penting makannya sama kamu</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="game-card-step" id="game-step-q5" style="display:none;">
+                        <span class="game-progress">Pertanyaan 5 dari 5</span>
+                        <h3>Apa impian terbesar kita untuk masa depan?</h3>
+                        <div class="game-options-grid">
+                            <button class="game-opt-card" data-answer="a">
+                                <div class="opt-label">A</div>
+                                <p>Membangun rumah hangat yang penuh tawa</p>
+                            </button>
+                            <button class="game-opt-card" data-answer="b">
+                                <div class="opt-label">B</div>
+                                <p>Menjelajahi banyak kota indah bersama</p>
+                            </button>
+                            <button class="game-opt-card" data-answer="c">
+                                <div class="opt-label">C</div>
+                                <p>Menua bersama di setiap lembaran waktu</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Game Result Page -->
+                    <div class="game-card-step" id="game-step-result" style="display:none;">
+                        <div class="game-result-icon"><i class="fas fa-heart animate-pulse"></i></div>
+                        <h3>Ternyata kamu ingat banyak hal tentang kita ❤️</h3>
+                        <p class="game-result-text">Makasih ya sayangg udah selalu menaruh perhatian pada detail kecil hubungan kita. Ingatan indah ini akan terus kita simpan bersama selamanya.</p>
+                        <button class="love-button love-btn-brown" id="restart-game-btn">
+                            Ulangi Permainan 🔄
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6.8 FINAL QUESTION SECTION ==================== -->
+        <section class="final-question-section" id="final-question">
+            <div class="container text-center">
+                <div class="final-card">
+                    <div class="final-icon-wrapper">
+                        <i class="fas fa-kiss-wink-heart animate-pulse"></i>
+                    </div>
+                    <h2>Pertanyaan Terakhir Untuk Sayangg 🥰</h2>
+                    <p class="final-text">Mau tetap menemaniku merajut hari-hari esok dan selamanya?</p>
+                    <div class="final-buttons-container">
+                        <button class="love-button love-btn-rose" id="final-yes-btn">Mau ❤️</button>
+                        <button class="love-button love-btn-brown" id="final-no-btn">Harus mau 😆</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. ENDING MESSAGE ==================== -->
+        <footer class="closing-section" id="closing">
+            <div class="closing-content text-center">
+                <p class="closing-quote">
+                    “Jika suatu hari dunia terasa terlalu bising,<br>
+                    ingatlah sayangg selalu punya ruang tenang di hatiku.”
+                </p>
+                <div class="closing-hearts">
+                    <i class="fas fa-heart small-heart"></i>
+                    <i class="fas fa-heart main-heart animate-pulse"></i>
+                    <i class="fas fa-heart small-heart"></i>
+                </div>
+                <h3 class="closing-names">Muhammad Faizal Setiawan & Natasya Nazwa Bilqis</h3>
+                <p class="closing-date">Selamanya bersama, merajut langkah yang sama.</p>
+                <p class="footer-copyright">&copy; 2026. Dibuat tulus untuk sayangg.</p>
+            </div>
+        </footer>
+
+        <!-- ==================== 8. FLOATING MUSIC PLAYER ==================== -->
+        <div class="music-player" id="music-player">
+            <div class="music-disc-box" id="disc-toggle">
+                <div class="music-disc" id="music-disc">
+                    <img src="assets/images/photo1.jpg" alt="Disc" id="disc-cover-img" class="disc-cover">
+                    <div class="disc-center"></div>
+                </div>
+            </div>
+            
+            <div class="music-info">
+                <!-- Track title running marquee -->
+                <div class="track-marquee-wrapper">
+                    <span class="track-name" id="track-name">Komang - Raim Laode</span>
+                </div>
+                <div class="music-player-controls">
+                    <button class="player-btn" id="prev-btn" title="Previous"><i class="fas fa-backward"></i></button>
+                    <button class="player-btn play-pause-btn" id="play-btn" title="Play/Pause"><i class="fas fa-play"></i></button>
+                    <button class="player-btn" id="next-btn" title="Next"><i class="fas fa-forward"></i></button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==================== AUTOPLAY FALLBACK POPUP ==================== -->
+    <button id="autoplay-fallback-btn" class="autoplay-fallback-btn hidden">
+        <i class="fas fa-heart animate-pulse-heart"></i> Tap untuk mulai musik ❤️
+    </button>
+
+    <!-- ==================== RANDOM QUOTE MODAL ==================== -->
+    <div class="love-modal hidden" id="quote-modal">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-card">
+            <button class="modal-close" id="modal-close-btn">&times;</button>
+            <div class="modal-heart-icon"><i class="fas fa-envelope-open-text"></i></div>
+            <h3>Pesan Sayang Untukmu 💌</h3>
+            <div class="modal-quote-content">
+                <p class="quote-text" id="quote-text-element">"Sayangg adalah bagian dari hari-hari yang ingin aku ulang berkali-kali."</p>
+                <span class="quote-signature">— dari hatiku</span>
+            </div>
+            <button class="next-quote-btn" id="new-quote-btn">
+                <span>Dapatkan Pesan Lain</span> <i class="fas fa-redo"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="bg-music" preload="auto"></audio>
+
+    <!-- Confetti Library via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <!-- Modular Application Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
